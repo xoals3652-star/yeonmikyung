@@ -20,32 +20,34 @@ yeonmikyung-site/
 │   ├── tteokbokki.jpg        즉석떡볶이
 │   ├── menu-board.jpg        매장 메뉴판
 │   └── og-image.jpg          카카오톡·SNS 공유 미리보기 (1200×630)
-├── preview/            PC/모바일 화면 캡처 (확인용, 배포해도 무방)
+├── preview/            PC/모바일 화면 캡처 (확인용, .gitignore로 배포 제외)
 ├── README.md           이 파일
 └── GEMINI-PROMPT.md    제미나이로 고칠 때 복사해 쓰는 프롬프트
 ```
 
-## 0원 배포 (GitHub Pages)
+## 배포 현황 (GitHub Pages · 0원)
 
-준비: 박태민 님 GitHub 계정 `@xoals3652-star` (무료 플랜).
-공개 저장소를 쓰면 GitHub Pages는 **무료**입니다. (비공개 저장소의 Pages는 유료 플랜 필요)
+- 저장소: https://github.com/xoals3652-star/yeonmikyung (Public)
+- 라이브 주소: **https://xoals3652-star.github.io/yeonmikyung/**
+- 발행 브랜치: **`gh-pages`** (Pages의 Deploy from a branch 소스가 이 브랜치로 잡혀 있습니다)
+- 작업 브랜치: **`main`** — 내용은 gh-pages와 항상 같게 유지합니다.
 
-1. GitHub에서 새 저장소 생성 → 이름 **`yeonmikyung`**, 공개(Public) 선택. README는 만들지 않아도 됩니다.
-2. `yeonmikyung-site/` 안의 파일 **전부**를 저장소 최상위에 올립니다.
-   - 웹에서: Add file → Upload files → 폴더째 끌어다 놓기
-   - 또는 명령줄:
-     ```
-     cd yeonmikyung-site
-     git init && git add . && git commit -m "연미경 공식 홈페이지"
-     git branch -M main
-     git remote add origin https://github.com/xoals3652-star/yeonmikyung.git
-     git push -u origin main
-     ```
-3. 저장소 → Settings → Pages → Source: **Deploy from a branch** → Branch **main** / **/(root)** → Save.
-4. 1~2분 뒤 **https://xoals3652-star.github.io/yeonmikyung/** 접속 확인.
+### 고친 내용을 라이브에 반영하는 법
+
+```
+cd yeonmikyung-site
+git add -A
+git commit -m "수정 내용"
+git push origin main
+git push -f origin main:gh-pages     # gh-pages를 main과 똑같이 맞추면 1~2분 뒤 사이트에 반영
+echo ./deploy.sh 로 한 번에 실행해도 됩니다.
+```
+
+> Pages 소스를 `main` / `/(root)`로 바꾸고 싶다면 저장소 Settings → Pages에서 Branch를 main으로 바꾸면 됩니다(선택 사항, 지금도 정상 동작).
 
 > 주소가 바뀌면(저장소 이름 변경, 사용자 도메인 연결 등) `index.html`의 `canonical`, `og:url`, `og:image`,
 > JSON-LD의 `url`·`@id`·`image`와 `robots.txt`·`sitemap.xml`의 주소를 함께 바꿔야 합니다.
+> 그리고 `deploy.sh`로 main·gh-pages를 함께 다시 올립니다.
 
 ### 검색·AI에 등록 (모두 무료)
 
